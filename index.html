@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Demandailing Cafe · Modern & Aesthetic Surabaya</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fffaf5;
+            color: #2c2418;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0e7db;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c0a080;
+            border-radius: 20px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scalePulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(0.97);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* animasi untuk elemen saat scroll */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* loading shimmer untuk hero background */
+        .hero-bg {
+            animation: fadeIn 1s ease;
+        }
+
+        /* hover effects */
+        .info-card, .menu-card, .testimoni-card, .visit-item {
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 35px -12px rgba(184,124,79,0.2);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 40px -12px rgba(184,124,79,0.25);
+        }
+
+        .testimoni-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(184,124,79,0.15);
+        }
+
+        .visit-item:hover {
+            transform: translateX(5px);
+            background: rgba(184,124,79,0.03);
+            padding-left: 0.5rem;
+            border-radius: 12px;
+        }
+
+        /* tombol animasi */
+        .btn-primary, .btn-outline-light, .btn-order-nav, .filter-btn, .btn-open-maps {
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary:active, .btn-outline-light:active, .btn-order-nav:active {
+            animation: scalePulse 0.2s ease;
+        }
+
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* navbar link animasi */
+        .nav-links a {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b87c4f;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* hero content animasi bertahap */
+        .hero-content > * {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .hero-badge {
+            animation-delay: 0.1s;
+        }
+        .hero-content h1 {
+            animation-delay: 0.2s;
+        }
+        .hero-tagline {
+            animation-delay: 0.3s;
+        }
+        .hero-desc {
+            animation-delay: 0.4s;
+        }
+        .hero-buttons {
+            animation-delay: 0.5s;
+        }
+        .rating-strip {
+            animation-delay: 0.6s;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem 0 1rem;
+            gap: 1rem;
+            animation: fadeInDown 0.5s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+        }
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #b87c4f, #5e3a2b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: #b87c4f;
+            font-weight: 500;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0.5rem 0;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #3e2c1f;
+            font-weight: 600;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+        .nav-links a:hover {
+            color: #b87c4f;
+        }
+        .btn-order-nav {
+            background: #2c2418;
+            color: #fff6ed !important;
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        .btn-order-nav:hover {
+            background: #b87c4f;
+            transform: scale(0.97);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            border-radius: 48px;
+            margin: 1rem 0 2rem 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            filter: brightness(0.7);
+        }
+        .hero-overlay {
+            position: relative;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 48px;
+            padding: 4rem 2rem;
+        }
+        .hero-content {
+            max-width: 800px;
+            color: white;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+        }
+        .hero-badge {
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            font-weight: 500;
+            background: rgba(255,255,240,0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,245,215,0.5);
+        }
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .hero-tagline {
+            font-size: 1.3rem;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        .hero-desc {
+            font-size: 1rem;
+            max-width: 550px;
+            margin: 1.2rem auto;
+            line-height: 1.6;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.8rem;
+        }
+        .btn-primary {
+            background: #d9a066;
+            color: #1e1710;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 44px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-primary:hover {
+            background: #f5bc8c;
+            transform: translateY(-3px);
+        }
+        .btn-outline-light {
+            background: transparent;
+            border: 1.5px solid white;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 44px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-outline-light:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+        .rating-strip {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+        }
+        .stars {
+            color: #ffcd7e;
+        }
+
+        /* section umum - jarak diperkecil */
+        section {
+            padding: 2rem 0;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+        .section-sub {
+            text-align: center;
+            color: #7f6b58;
+            max-width: 600px;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        /* ========== TENTANG DESKRIPSI ========== */
+        .tentang-deskripsi {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid #f3ede7;
+            line-height: 1.7;
+            color: #4a3a2a;
+        }
+
+        /* info cards - jarak diperkecil */
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .info-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem 1.2rem;
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            box-shadow: 0 12px 24px -10px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            border: 1px solid #f3ede7;
+        }
+        .info-card i {
+            font-size: 2rem;
+            color: #b87c4f;
+            margin-bottom: 0.6rem;
+        }
+        .info-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        .info-card p {
+            font-size: 0.85rem;
+        }
+
+        /* ========== MENU SECTION ========== */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 2px solid #d9c6b2;
+            padding: 0.5rem 1.5rem;
+            border-radius: 44px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #4f3a28;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background: #b87c4f;
+            border-color: #b87c4f;
+            color: white;
+        }
+        .filter-btn:hover:not(.active) {
+            border-color: #b87c4f;
+            color: #b87c4f;
+            background: #fffaf5;
+        }
+        .menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        .menu-card {
+            background: white;
+            width: 280px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f3ede7;
+        }
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.12);
+        }
+        .menu-card-info {
+            padding: 1.2rem;
+        }
+        .menu-card-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: #2c2418;
+        }
+        .menu-desc {
+            font-size: 0.75rem;
+            color: #8a7a68;
+            line-height: 1.4;
+            margin-bottom: 0.6rem;
+        }
+        .price {
+            font-weight: 800;
+            color: #b87c4f;
+            font-size: 1rem;
+            margin-top: 0.4rem;
+        }
+        .category-badge {
+            display: inline-block;
+            font-size: 0.6rem;
+            background: #f1ebe4;
+            padding: 0.15rem 0.7rem;
+            border-radius: 50px;
+            margin-bottom: 0.5rem;
+            color: #7a5a44;
+        }
+        .menu-card.hide-card {
+            display: none;
+        }
+
+        /* ========== TESTIMONI SECTION ========== */
+        .testimoni-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .testimoni-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            width: 300px;
+            box-shadow: 0 12px 24px -10px rgba(0,0,0,0.05);
+            border: 1px solid #f3ede7;
+            transition: 0.2s;
+        }
+        .testimoni-card:hover {
+            transform: translateY(-3px);
+        }
+        .testimoni-text {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #3e2c1f;
+            font-style: italic;
+            margin-bottom: 0.8rem;
+        }
+        .testimoni-name {
+            font-weight: 700;
+            color: #b87c4f;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+        .testimoni-stars {
+            color: #f5b342;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ========== KUNJUNGI KAMI SECTION ========== */
+        .visit-section {
+            background: linear-gradient(135deg, #fef7f0 0%, #faf0e6 100%);
+            border-radius: 48px;
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+        .visit-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #2c2418;
+        }
+        .visit-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .visit-info {
+            flex: 1.5;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .visit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            border-bottom: 1px solid #e8d9ce;
+            padding-bottom: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        .visit-item i {
+            font-size: 1.3rem;
+            color: #b87c4f;
+            min-width: 28px;
+            margin-top: 0.1rem;
+        }
+        .visit-item h4 {
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: #8b6242;
+            margin-bottom: 0.2rem;
+        }
+        .visit-item p, .visit-item a {
+            color: #2c2418;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        .visit-map {
+            flex: 1;
+            background: #e2d4c8;
+            border-radius: 32px;
+            overflow: hidden;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            background-image: radial-gradient(circle at 20% 30%, #cbb295 1.5px, transparent 1.5px);
+            background-size: 22px 22px;
+        }
+        .btn-open-maps {
+            background: #2c2418;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 44px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+        .btn-open-maps:hover {
+            background: #b87c4f;
+            transform: translateY(-2px);
+        }
+
+        /* footer */
+        .footer {
+            background: #1e1812;
+            color: #e0cfbe;
+            padding: 2rem 0 1.5rem;
+            border-radius: 48px 48px 0 0;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        @media (max-width: 850px) {
+            .visit-grid {
+                flex-direction: column;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .filter-buttons {
+                gap: 0.5rem;
+            }
+            .filter-btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.8rem;
+            }
+            .menu-card {
+                width: 100%;
+                max-width: 100%;
+            }
+            .testimoni-card {
+                width: 100%;
+                max-width: 100%;
+            }
+            section {
+                padding: 1.5rem 0;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .info-card {
+                min-width: 150px;
+                padding: 1rem;
+            }
+            .info-card i {
+                font-size: 1.6rem;
+            }
+            .info-card h3 {
+                font-size: 0.9rem;
+            }
+            .info-card p {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>Demandailing Cafe</h1>
+            <p>MODERN · AESTHETIC · COZY</p>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#menu-section">Menu</a>
+            <a href="#kunjungi">Lokasi</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="hero" id="home">
+        <img class="hero-bg" src="https://cdn.phototourl.com/free/2026-06-05-d7c3eae9-3629-4843-81d2-315060882e60.webp" alt="Demandailing Cafe Background">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <div class="hero-badge">← Est. 2011 →</div>
+                <h1>Demandailing Cafe</h1>
+                <div class="hero-tagline">your daily comfort space</div>
+                <p class="hero-desc">
+                    Lepaskan penatmu di sudut ternyaman kota Surabaya. Tempat ideal untuk nongkrong, produktif bekerja, meeting, atau sekadar berbagi tawa bersama orang tersayang.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="lihatMenuHeroBtn"><i class="fas fa-utensils"></i> Lihat Menu</button>
+                    <button class="btn-outline-light" id="lokasiHeroBtn"><i class="fas fa-map-pin"></i> Lokasi Kami</button>
+                </div>
+                <div class="rating-strip">
+                    <span class="stars">★★★★★</span>
+                    <span>4,5 ★ (10.000+ ulasan)</span>
+                    <span><i class="fas fa-clock"></i> Buka · 08.00 - 22.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TENTANG SECTION -->
+    <section id="tentang">
+        <div class="section-title fade-up">✦ Tentang Kami ✦</div>
+        <div class="tentang-deskripsi fade-up">
+            <div>Berawal dari kecintaan kami dalam menyajikan hidangan berkualitas, Demandailing Cafe resmi berdiri pada September 2011 di kota Surabaya. Langkah awal dimulai dengan sebuah mimpi sederhana: menyajikan cangkir kopi terbaik dan makanan lezat yang dapat dinikmati oleh semua kalangan setiap hari. Berangkat sebagai bisnis kafe keluarga, kami berkomitmen penuh untuk menciptakan sebuah "ruang ketiga" yang nyaman di luar rumah dan tempat kerja. Sebuah destinasi hangat di mana setiap orang bisa datang untuk bersantai sejenak, mengejar produktivitas, mengadakan pertemuan penting, hingga merayakan momen berharga bersama orang tercinta.</div>
+            <div style="margin-top: 0.8rem;">Seiring berjalannya waktu, Demandailing Cafe terus tumbuh dan bertransformasi. Dari satu gerai kecil, kini kami telah berkembang menjadi salah satu ikon kuliner lokal yang dipercaya masyarakat Surabaya. Keberhasilan ini tidak lepas dari konsistensi kami dalam menjaga kualitas produk dan kenyamanan atmosfer di setiap sudut kafe. Kami selalu memastikan bahwa kehangatan pelayanan yang ramah menjadi bagian tidak terpisahkan dari pengalaman bersantap Anda.</div>
+        </div>
+        <div class="info-grid">
+            <div class="info-card fade-up"><i class="fas fa-coffee"></i><h3>Signature Coffee</h3><p>Racikan kopi khas pilihan rasa terbaik</p></div>
+            <div class="info-card fade-up"><i class="fas fa-couch"></i><h3>Cozy Ambience</h3><p>Interior aesthetic, spot foto instagramable</p></div>
+            <div class="info-card fade-up"><i class="fas fa-wifi"></i><h3>Work & Chill</h3><p>Dilengkapi Wi-Fi cepat dan banyak colokan</p></div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu-section">
+        <div class="section-title fade-up">✦ Menu ✦</div>
+        <div class="section-sub fade-up">Nikmati hidangan spesial dari dapur kami</div>
+        
+        <div class="filter-buttons fade-up">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="makanan">🍽️ Makanan</button>
+            <button class="filter-btn" data-filter="snack">🍟 Snack</button>
+            <button class="filter-btn" data-filter="minuman">🥤 Minuman</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- MAKANAN (9 item) -->
+            <div class="menu-card fade-up" data-category="makanan">
+                <div class="menu-card-info">
+                    <span class="category-badge">Makanan</span>
+                    <h4>Teriyaki Beef Slices Special</h4>
+                    <div class="menu-desc">Irisan daging sapi premium dengan saus teriyaki spesial, disajikan dengan nasi hangat dan sayuran</div>
+                    <div class="price">Rp62.700</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="makanan">
+                <div class="menu-card-info">
+                    <span class="category-badge">Makanan</span>
+                    <h4>Teriyaki Chicken Katsu Special</h4>
+                    <div class="menu-desc">Chicken katsu renyah dengan saus teriyaki manis, nasi, dan salad segar</div>
+                    <div class="price">Rp50.600</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="makanan">
+                <div class="menu-card-info">
+                    <span class="category-badge">Makanan</span>
+                    <h4>Spaghetti Carbonara</h4>
+                    <div class="menu-desc">Pasta dengan saus krim creamy, smoked beef, dan keju parmesan</div>
+                    <div class="price">Rp48.400</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="makanan">
+                <div class="menu-card-info">
+                    <span class="category-badge">Makanan</span>
+                    <h4>Japanese Vegetable Curry with Chicken Katsu</h4>
+                    <div class="menu-desc">Kari ala Jepang dengan sayuran segar dan chicken katsu gurih</div>
+                    <div class="price">Rp46.200</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="makanan">
+                <div class="menu-card-info">
+                    <span class="category-badge">Makanan</span>
+                    <h4>Teriyaki Chicken Katsu</h4>
+                    <div class="menu-desc">Chicken katsu dengan saus teriyaki, disajikan dengan nasi putih</div>
+                    <div class="price">Rp41.800</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="makanan">
+                <div class="menu-card-info">
+                    <span class="category-badge">Makanan</span>
+                    <h4>Chicken Mentai Rice</h4>
+                    <div class="menu-desc">Nasi dengan topping ayam dan saus mentai creamy yang gurih</div>
+                    <div class="price">Rp42.000</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="makanan">
+                <div class="menu-card-info">
+                    <span class="category-badge">Makanan</span>
+                    <h4>Spaghetti Aglio Olio Sambal Bawang</h4>
+                    <div class="menu-desc">Pasta pedas dengan bawang putih, cabai, dan sentuhan sambal bawang khas</div>
+                    <div class="price">Rp38.500</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="makanan">
+                <div class="menu-card-info">
+                    <span class="category-badge">Makanan</span>
+                    <h4>Baked Lasagna Bolognese</h4>
+                    <div class="menu-desc">Lasagna panggang dengan daging cincang saus bolognese dan keju mozzarella</div>
+                    <div class="price">Rp45.000</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="makanan">
+                <div class="menu-card-info">
+                    <span class="category-badge">Makanan</span>
+                    <h4>Long Macaroni Schotel</h4>
+                    <div class="menu-desc">Makronik panggang dengan saus keju, susu, dan taburan keju di atasnya</div>
+                    <div class="price">Rp40.000</div>
+                </div>
+            </div>
+
+            <!-- SNACK (8 item) -->
+            <div class="menu-card fade-up" data-category="snack">
+                <div class="menu-card-info">
+                    <span class="category-badge">Snack</span>
+                    <h4>Cookies n Cream Waffle</h4>
+                    <div class="menu-desc">Waffle lembut dengan topping krim cookies and cream dan oreo</div>
+                    <div class="price">Rp51.700</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="snack">
+                <div class="menu-card-info">
+                    <span class="category-badge">Snack</span>
+                    <h4>Single Millecrepes Choco Lava</h4>
+                    <div class="menu-desc">Kue millecrepes dengan isian coklat lava yang meleleh</div>
+                    <div class="price">Rp44.000</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="snack">
+                <div class="menu-card-info">
+                    <span class="category-badge">Snack</span>
+                    <h4>Single Millecrepes Strawberry</h4>
+                    <div class="menu-desc">Kue millecrepes dengan rasa strawberry segar dan manis</div>
+                    <div class="price">Rp44.000</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="snack">
+                <div class="menu-card-info">
+                    <span class="category-badge">Snack</span>
+                    <h4>Dubai Pistachio Kunafa Waffle</h4>
+                    <div class="menu-desc">Waffle premium dengan topping pistachio dan kunafa khas Dubai</div>
+                    <div class="price">Rp48.000</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="snack">
+                <div class="menu-card-info">
+                    <span class="category-badge">Snack</span>
+                    <h4>Almond White Chocolate Waffle</h4>
+                    <div class="menu-desc">Waffle dengan coklat putih dan taburan almond crunchy</div>
+                    <div class="price">Rp45.000</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="snack">
+                <div class="menu-card-info">
+                    <span class="category-badge">Snack</span>
+                    <h4>Macaroni Cheese Fritter</h4>
+                    <div class="menu-desc">Makronik keju digoreng crispy, cocok untuk cemilan sore</div>
+                    <div class="price">Rp32.000</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="snack">
+                <div class="menu-card-info">
+                    <span class="category-badge">Snack</span>
+                    <h4>Potato Wedges</h4>
+                    <div class="menu-desc">Kentang wedges crispy dengan saus sambal atau mayones</div>
+                    <div class="price">Rp28.000</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="snack">
+                <div class="menu-card-info">
+                    <span class="category-badge">Snack</span>
+                    <h4>Mix Fries with Sambal</h4>
+                    <div class="menu-desc">Campuran kentang goreng dengan sambal pedas khas</div>
+                    <div class="price">Rp28.000</div>
+                </div>
+            </div>
+
+            <!-- MINUMAN (5 item) -->
+            <div class="menu-card fade-up" data-category="minuman">
+                <div class="menu-card-info">
+                    <span class="category-badge">Minuman</span>
+                    <h4>Blackforest Latte</h4>
+                    <div class="menu-desc">Perpaduan kopi latte dengan rasa coklat dan cherry khas blackforest</div>
+                    <div class="price">Rp46.200</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="minuman">
+                <div class="menu-card-info">
+                    <span class="category-badge">Minuman</span>
+                    <h4>Dirty Latte</h4>
+                    <div class="menu-desc">Espresso dengan susu segar, disajikan dengan tampilan "dirty" yang khas</div>
+                    <div class="price">Rp44.000</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="minuman">
+                <div class="menu-card-info">
+                    <span class="category-badge">Minuman</span>
+                    <h4>Strawberry Latte</h4>
+                    <div class="menu-desc">Kopi dengan rasa stroberi manis dan creamy milk</div>
+                    <div class="price">Rp33.000</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="minuman">
+                <div class="menu-card-info">
+                    <span class="category-badge">Minuman</span>
+                    <h4>Shizuka Coat Matcha Foam</h4>
+                    <div class="menu-desc">Matcha premium dengan foam creamy, rasa otentik dan menyegarkan</div>
+                    <div class="price">Rp26.000</div>
+                </div>
+            </div>
+            <div class="menu-card fade-up" data-category="minuman">
+                <div class="menu-card-info">
+                    <span class="category-badge">Minuman</span>
+                    <h4>Kurma Smoothies</h4>
+                    <div class="menu-desc">Smoothie manis alami dari kurma segar, sehat dan mengenyangkan</div>
+                    <div class="price">Rp35.000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONI SECTION -->
+    <section id="testimoni">
+        <div class="section-title fade-up">✦ Testimoni ✦</div>
+        <div class="section-sub fade-up">Apa yang pelanggan katakan tentang mereka di Demandailing Cafe</div>
+        <div class="testimoni-grid">
+            <div class="testimoni-card fade-up">
+                <div class="testimoni-stars">★★★★★</div>
+                <div class="testimoni-text">"Overall makan di sini menyenangkan. Dari rasa dan ambience-nya sebanding sama harga. Porsi makanannya juga cukup besar. Pas ke sini nyobain Chicken Mentai with Rice. Sepiring full!"</div>
+                <div class="testimoni-name">— Talitha Pandya</div>
+            </div>
+            <div class="testimoni-card fade-up">
+                <div class="testimoni-stars">★★★★★</div>
+                <div class="testimoni-text">"Demandailing Cafe & Eatery di MERR tempatnya dulu udah bagus, dan sekarang udah direnovasi, fotonya keliatan makin estetik dan nyaman. Makanannya enak-enak, aku paling suka wafflenya, manisnya pas dan teksturnya lembut."</div>
+                <div class="testimoni-name">— Fakhrina FM</div>
+            </div>
+            <div class="testimoni-card fade-up">
+                <div class="testimoni-stars">★★★★★</div>
+                <div class="testimoni-text">"Suka banget sama suasana di Demandailing Cafe Surabaya! Tempatnya cozy dengan sentuhan modern. Makanannya enak-enak, pelayanannya ramah dan cepat."</div>
+                <div class="testimoni-name">— Riffy Tevi</div>
+            </div>
+            <div class="testimoni-card fade-up">
+                <div class="testimoni-stars">★★★★★</div>
+                <div class="testimoni-text">"Mantab siiih tempat ini. Saya udh 2x dtg, pelayanan dn rasa masih top. Dilayani cepat, pesanan dtg gak nunggu lama. Sll enak waffle nya."</div>
+                <div class="testimoni-name">— Ridha Amaliyah</div>
+            </div>
+            <div class="testimoni-card fade-up">
+                <div class="testimoni-stars">★★★★★</div>
+                <div class="testimoni-text">"Mantap gaes. Boleh di coba banget. Datang harus berdua ges, porsinya gede kali."</div>
+                <div class="testimoni-name">— Biainis Syafaq</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KUNJUNGI KAMI SECTION -->
+    <section id="kunjungi">
+        <div class="visit-section fade-up">
+            <h2 class="visit-title">📍 Kunjungi Kami</h2>
+            <div class="visit-grid">
+                <div class="visit-info">
+                    <div class="visit-item"><i class="fas fa-location-dot"></i><div><h4>CABANG JEMURSARI</h4><p>Jl. Raya Jemursari No.71, Jemur Wonosari, Kec. Wonocolo, Surabaya, Jawa Timur 60237</p></div></div>
+                    <div class="visit-item"><i class="fas fa-location-dot"></i><div><h4>CABANG KLAMPIS</h4><p>Jl. Klampis Jaya No.144, Klampis Ngasem, Kec. Sukolilo, Surabaya, Jawa Timur 60117</p></div></div>
+                    <div class="visit-item"><i class="fas fa-location-dot"></i><div><h4>CABANG MERR</h4><p>Jl. Dr. Ir. H. Soekarno MERR No.414, Kedung Baruk, Kec. Rungkut, Surabaya, Jawa Timur 60298</p></div></div>
+                    <div class="visit-item"><i class="fas fa-location-dot"></i><div><h4>CABANG BUKIT DARMO GOLF</h4><p>Jl. Putat Gede Timur No.1 1G, Putat Gede, Kec. Sukomanunggal, Surabaya, Jawa Timur 60189</p></div></div>
+                    <div class="visit-item"><i class="fas fa-location-dot"></i><div><h4>CABANG TIDAR</h4><p>Jl. Tidar No.67B, Sawahan, Kec. Sawahan, Surabaya, Jawa Timur 60251</p></div></div>
+                    <div class="visit-item"><i class="fas fa-clock"></i><div><h4>JAM BUKA</h4><p>Senin - Minggu: 08:00 - 22:00<br>(Buka Setiap Hari)</p></div></div>
+                    <div class="visit-item"><i class="fas fa-phone"></i><div><h4>TELEPON</h4><p>+62 812 3456 7890</p></div></div>
+                    <div class="visit-item"><i class="fab fa-instagram"></i><div><h4>INSTAGRAM</h4><a href="#">@demandailingcafe</a></div></div>
+                </div>
+                <div class="visit-map">
+                    <i class="fas fa-map-marked-alt fa-3x"></i>
+                    <p style="text-align:center; font-weight:500;">Pilih cabang terdekat<br>dari 5 lokasi kami</p>
+                    <button class="btn-open-maps" id="openMapsBtn"><i class="fab fa-google"></i> Cari di Google Maps →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3 style="font-family: 'Playfair Display';">Demandailing Cafe</h3>
+        <p style="margin: 0.5rem 0;">Modern Aesthetic Coffee | Surabaya</p>
+        <p style="font-size: 0.75rem;">© 2026 Demandailing Cafe</p>
+    </footer>
+</div>
+
+<script>
+    // Filter Menu Functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const filterValue = btn.getAttribute('data-filter');
+            
+            menuCards.forEach(card => {
+                if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                    card.classList.remove('hide-card');
+                } else {
+                    card.classList.add('hide-card');
+                }
+            });
+        });
+    });
+
+    // Scroll Animation - Intersection Observer
+    const fadeElements = document.querySelectorAll('.fade-up');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target); // stop observing after animation
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Tombol navigasi
+    document.getElementById('lihatMenuHeroBtn')?.addEventListener('click', () => {
+        document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('lokasiHeroBtn')?.addEventListener('click', () => {
+        document.getElementById('kunjungi').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('openMapsBtn')?.addEventListener('click', () => {
+        window.open("https://www.google.com/maps/search/?api=1&query=Demandailing+Cafe+Surabaya", '_blank');
+    });
+    
+    // Smooth scroll untuk navigasi
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if(targetId && targetId !== '#') {
+                const targetEl = document.querySelector(targetId);
+                if(targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
